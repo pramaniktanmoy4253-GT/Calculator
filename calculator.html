@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+  #d1{
+   width: 300px;
+   height: 500px;
+   background-color:#05471e;
+   border: 5px solid rgb(17, 17, 17);
+   padding:20px;
+   border-radius: 30px;
+  }
+  #display{
+    width: 300px;
+    height: 70px;
+    background-color:#052E16;
+    border-radius: 30px;
+    margin-bottom: 30px;
+    color: white;
+  }
+  #d3{
+    width: 300px;
+    height: 400px;
+    background-color:#082F49;
+    margin-bottom: 20px;
+    border-radius: 30px;
+  }
+  #d4{
+    width: 200px;
+    height: 40px;
+    background-color: #c6b0b0;
+    text-align: center;
+    border-radius: 30px;
+    margin-left: 40px;
+    margin-bottom: 100px;
+    margin-top:0px;
+    
+  }
+  .b0{
+    width: 50px;
+    height: 50px;
+    color:rgb(31, 23, 23);
+     border-radius: 10px;
+     margin-left: 17px;
+     margin-top: 10px;
+     margin-bottom: 5px;
+  }
+  .b1{
+    width: 50px;
+    height: 50px;
+    color:#b8d1c1;
+     border-radius: 10px;
+     margin-left: 17px;
+     margin-top: 10px;
+     margin-bottom: 10px;
+  }
+  #i1{
+    position:relative;
+    top:10px;
+  }
+</style>
+</head>
+<body>
+    <div id="d1">
+    <input type="text"id="display">
+        <button class="b0" onclick="clearDisplay()">CLR</button>
+           <button class="b0" onclick="delLast()">DEL</button>
+              <button class="b1" onclick="addThis('%')">%</button>
+                <button class="b1" onclick="addThis('/')">/</button>
+
+        <button class="b0" onclick="addThis('7')">7</button>
+           <button class="b0" onclick="addThis('8')">8</button>
+              <button class="b0" onclick="addThis('9')">9</button>
+                <button class="b1" onclick="addThis('*')">*</button>
+
+        <button class="b0" onclick="addThis('4')">4</button>
+           <button class="b0" onclick="addThis('5')">5</button>
+             <button class="b0" onclick="addThis('6')">6</button>
+                <button class="b1" onclick="addThis('-')">-</button>
+
+        <button class="b0" onclick="addThis('1')">1</button>
+           <button class="b0" onclick="addThis('2')">2</button>
+             <button class="b0" onclick="addThis('3')">3</button>
+                <button class="b1" onclick="addThis('+')">+</button>
+
+        <button class="b0" onclick="addThis('0')">0</button>
+           <button class="b0" onclick="addThis('00')">00</button>
+              <button class="b0" onclick="addThis('.')">.</button>
+                <button class="b1" onclick="calculate()">=</button>
+    
+        <div id="d4">
+          <i id="i1">casio MS-20UC</i>
+        </div>
+
+    </div>
+
+    </div>
+    <p id="p1"></p>
+   <script>
+    let d = document.getElementById("display");
+    let showHistory = [];
+
+    function addThis(value) {
+        d.value += value;
+    }
+
+    function calculate() {
+        try {
+              showHistory.push(d.value);
+            d.value = eval(d.value);
+            showHistory.push("=")
+            showHistory.push(d.value);
+           document.getElementById("p1").innerHTML=showHistory;
+        }
+        catch {
+            d.value = "Error";
+        }
+    }
+
+    function clearDisplay() {
+        d.value = "";
+    }
+
+    function delLast() {
+        d.value = d.value.slice(0, -1);
+    }
+</script>
+</body>   
+</html>    
